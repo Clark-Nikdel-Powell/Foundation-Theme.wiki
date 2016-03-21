@@ -1,4 +1,4 @@
-## New Foundation Project <small>Let’s get started</small>
+## New Foundation Project
 
 ### Quick-Start
 

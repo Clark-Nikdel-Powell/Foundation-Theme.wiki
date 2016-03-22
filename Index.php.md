@@ -1,4 +1,4 @@
-**TL:DR;** If your page has only one WordPress Loop, use /content/{$content_type}-archive.php, /content/{$content_type}-singular.php and /layouts/{$content_type}.php. If you need multiple Loops, create a file like archive-{$content_type} in the root of the site, and extend index.php for the main Loop.
+**TL:DR;** Use `/content/{$content_type}-archive.php`, `/content/{$content_type}-singular.php` and `/layouts/{$content_type}.php` to create content views for your site.
 
 (Side note: we should at least document *how* a content type's front-end is set up, and maybe come up with a term to describe the different options.)
 

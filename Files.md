@@ -13,6 +13,16 @@ Functions should contain single-purpose, site-wide, theme-oriented functions. He
 - Site-wide: the function is not specific to a certain content-type. Those sort of functions belong in Layouts.
 - Theme-oriented: not data-oriented, like a post type registration. That belongs in Client-Core. Theme-oriented functions are mainly concerned with creating or adjusting markup.
 
+Some notes about specific functions:
+
+- content_class: like body_class, but for the content div. Useful for changing the content classes based on the view.
+- enqueues: used to enqueue CSS or JavaScript files.
+- filters: intended for site-wide filters.
+- get_content_template_array: builds an array of templates for use with locate_template() in index.php. This way, we have fallback templates if a specific content template doesn't exist.
+- setup: add WordPress theme supports here.
+- theme_hooks: contains functions that build namespaced actions for use throughout site files.
+- wrapper: includes the template location logic for `base.php`.
+
 ##### Layouts
 Layout files contain actions, filters and functions for a specific view. 
 
@@ -20,5 +30,4 @@ Generally, the files are named after content types (like the name of a post type
  
 ##### Partials
 Page components that are used only **once** per page.
-
 

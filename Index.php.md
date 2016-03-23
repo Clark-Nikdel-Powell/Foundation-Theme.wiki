@@ -15,7 +15,7 @@ For instance, if I'm working on a Recipes custom post type, I wouldn't put the i
 
 The goal is to **avoid code pollution**: don't put code for two different views in to the same file. 
 
-#### Second Problem: supporting code too spread-out.
+#### Second Problem: "supporting code" was too spread-out.
 On the flip side though, you wouldn't necessarily want to create a new "archive-recipe.php" file just to repeat a lot of what was index.php already. We used to do that as well, but the problem there is that we had the same code in more than one place. 
 
 The irony of this is that the lessons we've learned so far are: 1) don't put your code all in one place. and 2) don't put your code in too many places.

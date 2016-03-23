@@ -1,5 +1,9 @@
 **TL:DR;** Use `/content/{$content_type}-archive.php`, `/content/{$content_type}-singular.php` and `/layouts/{$content_type}.php` to create content views for your site.
 
+- `{$content_type}-archive.php` contains the Archive Loop markup.
+- `{$content_type}-singular.php` contains the Singular Loop markup.
+- `/layouts/{$content_type}.php` contains content-type specific actions and filters and **must be included** in functions.php in order to work.
+
 This theme's index.php file could just as easily be called "loop.php." Its purpose is to house the main WordPress Loop for the site and nothing else.
 
 ### How we came to this method.

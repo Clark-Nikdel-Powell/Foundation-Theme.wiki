@@ -1,13 +1,13 @@
-##### Assets
-Contains css, js, img, and fonts directories.
+#### Assets
+##### Contains css, js, img, and fonts directories.
 
-##### Content
-The WordPress Loop uses content files on archive and singular views. 
+#### Content
+##### The WordPress Loop uses content files on archive and singular views. 
 
 For example, `book-archive.php` would be used on a Book post type archive, `book-singular.php` on a Book singular view. If the content is the same no matter whether you're viewing an archive or single post, you could use `book.php`.
 
-##### Functions
-Functions should contain single-purpose, site-wide, theme-oriented functions. Here's what we mean by those terms:
+#### Functions
+##### Functions should contain single-purpose, site-wide, theme-oriented functions. Here's what we mean by those terms:
 
 - Single-purpose: the function is focused and has one job.
 - Site-wide: the function is not specific to a certain content-type. Those sort of functions belong in Layouts.
@@ -23,11 +23,11 @@ Some notes about specific functions:
 - theme_hooks: contains functions that build namespaced actions for use throughout site files.
 - wrapper: includes the template location logic for `base.php`.
 
-##### Layouts
-Layout files contain actions, filters and functions for a specific view. 
+#### Layouts
+##### Layout files contain actions, filters and functions for a specific view. 
 
 Generally, the files are named after content types (like the name of a post type), but that isn't always the case. For example, the defaults are `front-page.php` and `interior.php`; "interior" is not a specific content type, but it *is* a type of view, and will be well-understood by developers. 
  
-##### Partials
-Page components that are used only **once** per page.
+#### Partials
+##### Page components that are used only **once** per page.
 

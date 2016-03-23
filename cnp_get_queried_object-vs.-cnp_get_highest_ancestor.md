@@ -1,1 +1,0 @@
-A brief explanation of the differences between these two functions.

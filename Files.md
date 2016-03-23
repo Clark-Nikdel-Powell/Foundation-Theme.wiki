@@ -7,7 +7,8 @@
 For example, `book-archive.php` would be used on a Book post type archive, `book-singular.php` on a Book singular view. If the content is the same no matter whether you're viewing an archive or single post, you could use `book.php`.
 
 #### Functions
-##### Functions should contain single-purpose, site-wide, theme-oriented functions. Here's what we mean by those terms:
+##### Functions should contain single-purpose, site-wide, theme-oriented functions. 
+Here's what we mean by those terms:
 
 - Single-purpose: the function is focused and has one job.
 - Site-wide: the function is not specific to a certain content-type. Those sort of functions belong in Layouts.

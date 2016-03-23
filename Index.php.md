@@ -26,15 +26,7 @@ The way we're solving the issue of supporting code is through Actions. Here's ho
 
 1. Create files named `content/recipe-singular.php`, `content/recipe-archive.php` and `layouts/recipe.php`.
 1. The post content will be contained in the /content files. 
-1. The /layout file is where you can add actions to adjust different parts of the index.php output.
+1. The `/layout` file is where you can add actions to adjust different parts of the index.php output. The `/layout` **must be included** in functions.php in order for the actions to work.
 
-### Index.php Actions
 
-There are three pairs of actions in index.php:
-
-1. cnp_before_index/cnp_after_index: executes before/after the have_posts() check
-1. cnp_before_loop/cnp_after_loop: executes inside of the have_posts() check. It's a good place for adding pagination, for example.
-1. cnp_before_content/cnp_after_content: executes just before/after locate_template() is called.
-
-In addition to these generic actions, there are also post-type view-specific actions. Here's an example:
 

@@ -1,20 +1,22 @@
 **TL:DR;** Use `/content/{$content_type}-archive.php`, `/content/{$content_type}-singular.php` and `/layouts/{$content_type}.php` to create content views for your site.
 
-(Side note: we should at least document *how* a content type's front-end is set up, and maybe come up with a term to describe the different options.)
-
 This theme's index.php file could just as easily be called "loop.php." Its purpose is to house the main WordPress Loop for the site and nothing else.
 
+### How we came to this method.
+
+#### First Problem: conditionals inside index.php
 In the past, the go-to move was to use conditionals *inside* of index.php for different views. Problem #1 we encountered with that is that you can end up with code for multiple views inside the same file. 
 
 For instance, if I'm working on a Recipes custom post type, I wouldn't put the ingredients meta right alongside the blog post type's header meta inside index.php. It makes the Recipes code harder to find by dumping it in a vague file like index.php. And it makes it harder to maintain by putting it alongside code for another post type.
 
-The goal is to **avoid code pollution**. 
+The goal is to **avoid code pollution**: don't put code for two different views in to the same file. 
 
+#### Second Problem: supporting code too spread-out.
 On the flip side though, you wouldn't necessarily want to create a new "archive-recipe.php" file just to repeat a lot of what was index.php already. We used to do that as well, but the problem there is that we had the same code in more than one place. 
 
 The irony of this is that the lessons we've learned so far are: 1) don't put your code all in one place. and 2) don't put your code in too many places.
 
-The problem we faced in Problem #2 dealt with *supporting* code, not *content* code. Content code is anything to do with a specific post. Supporting code, on the other hand, is something like what classes to put on the content div, where to put pagination, needing an extra div before the loop, or a special title.
+The problem we faced in Problem #2 dealt with *supporting* code, not *content* code. Content code is anything to do with a specific post. **Supporting code**, on the other hand, is something like what classes to put on the content div, where to put pagination, needing an extra div before the loop, or a special title.
 
 The way we're solving the issue of supporting code is through Actions. Here's how you build an archive and singular view for a custom post type named Recipe:
 
@@ -30,5 +32,5 @@ There are three pairs of actions in index.php:
 1. cnp_before_loop/cnp_after_loop: executes inside of the have_posts() check. It's a good place for adding pagination, for example.
 1. cnp_before_content/cnp_after_content: executes just before/after locate_template() is called.
 
-In addition to these generic actions, there are also post-type or object-type specific actions. 
+In addition to these generic actions, there are also post-type view-specific actions. Here's an example:
 

@@ -6,6 +6,10 @@ In the past, we put checks for is_front_page() in header.php and footer.php to l
 
 **The goal:** understanding how a page is put together is standardized, and therefore easier to understand.
 
+#### Keep Code Grouped by Content-Type. 
+
+This is an underlying principle of the whole theme. Instead of creating a file called "queries.php" that contains `pre_get_posts` logic for multiple content types, create a file in `/layouts` for each content type, and repeat code as necessary.
+
 #### Put WordPress Template Files in the root.
 
 Things like header.php, footer.php, etc. still belong in the root of the theme. A lot of plugins are built around detecting these partials, so it's best to have them present.

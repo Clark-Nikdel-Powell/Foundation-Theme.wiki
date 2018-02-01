@@ -1,26 +1,24 @@
-This theme's flexibility comes from its Actions. There are **generic** actions and **specific** actions.
-
-- **Generic** actions are global, site-wide actions. Hook in to these and you're hooked in for about every page on the site.
-- **Specific** actions are namespaced by the content type and view type. So if you're looking at an Archive of Books, you'd expect the namespaced before_index action to be called "before_index-book-archive." More on that later. 
-
-The site actions are cataloged by file:
+This theme's flexibility comes from its Actions. The site actions are cataloged by file:
 
 #### Base.php
 
-- cnp_after_header (*generic*) / after_header (*specific*): occurs right after the get_header() call.
-- cnp_after_content_div (*generic*) / after_content_div (*specific*): occurs right after the content div.
-- cnp_before_footer (*generic*) / before_footer (*specific*): occurs right before the get_footer() call.
+- cnp_before_webpage_div: occurs right before the `.webpage` div.
+- cnp_before_wrapper_div: occurs right before the `.wrapper` div (right after get_header()).
+- cnp_before_main_div: occurs right after the content div.
+- cnp_before_content_div: occurs right before the content div.
+- cnp_after_content_div: occurs right after the content div.
+- cnp_after_main_div: occurs right after the main div.
+- cnp_after_wrapper_div: occurs right after the `.wrapper` div.
+- cnp_after_webpage_div: occurs right after the `.webpage` div (which is also right before wp_footer()).
 
 #### Index.php
 
-- cnp_before_index (*generic*) / before_index (*specific*): right before the have_posts check.
-- cnp_before_loop (*generic*) / before_loop (*specific*): right before The Loop.
-- cnp_before_content (*generic*) / before_content (*specific*): before the content file is loaded.
-- cnp_after_content (*generic*) / after_content (*specific*): after the content file is loaded.
-- cnp_after_loop (*generic*) / after_loop (*specific*): right after The Loop.
-- cnp_after_index (*generic*) / after_index (*specific*): right after the have_posts check.
+- cnp_before_index: right before the have_posts check.
+- cnp_before_loop: right before The Loop.
+- cnp_before_content: before the content file is loaded.
+- cnp_after_content: after the content file is loaded.
+- cnp_after_loop: right after The Loop.
+- cnp_after_index: right after the have_posts check.
 
-
-#### Special Cases
-
-**404** and **Search Results** pages are views without a content type, so the actions are returned without them. The slug for a 404 page is "404" and the slug for a Search Results page is "search," e.g. "after_index-404" or "before_content-search."
+## Custom Actions
+Devs are encouraged to add additional actions or filters throughout the theme where necessary. For example, we often need to override a section header title with specific text. Rather than handling the logic for that in the `header-section.php` file, add a filter and adjust it using a Layout Class.

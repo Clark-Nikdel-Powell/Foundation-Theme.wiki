@@ -4,15 +4,13 @@
 2.  In Terminal, `cd` into the theme directory.
 3.  Run `npm install`.
 4.  Run `composer install`.
-5.  See the Gulp section to link your gems into the project.
-
-If you're using VVV, update the `proxy` on `line 82` in gulpfile.js to use your local development url.
+5.  Update the `proxy` on `line 82` in gulpfile.js to use your local development URL.
 
 This should take care of everything you need to get started.
 
 ### Settings
 
-1.  PHP Settings are located in 'functions/setup.php'.
+1.  PHP Settings are located in 'functions/theme-setup.php'.
 2.  CSS Settings are located in 'assets/css/pre/_site-settings.scss'.
 3.  CSS Imports are handled in 'assets/css/pre/styles.scss'.
 
@@ -33,37 +31,9 @@ This should take care of everything you need to get started.
 
 ### Gulp (gulpfile.js)
 
-The included gulp file and package.json assumes you have the following gems installed globally.
-
-*   gulp
-*   browser-sync
-*   streamqueue
-*   gulp-concat
-*   gulp-uglify
-*   gulp-sass
-*   gulp-autoprefixer
-
-Link your globally installed gems into the theme directory as follows:
-
-`npm link <package-name>`
-
-or copy/paste this into the Terminal to run all of them at once:
-
-```
-npm link gulp
-npm link browser-sync
-npm link streamqueue
-npm link gulp-concat
-npm link gulp-uglify
-npm link gulp-autoprefixer
-npm link gulp-sass
-```
-
-#### Gulp Tasks
-
-*   `gulp watch`: CSS and JS compilation and browser sync.
-*   `gulp build-styles`: compile CSS.
-*   `gulp build-scripts`: compile JS.
+*   `gulp watch`: CSS and JS compilation plus BrowserSync.
+*   `gulp build-styles`: compile CSS. Uses gulp-sass for the initial compilation, then runs PostCSS on the output.
+*   `gulp build-scripts`: compile JS. Manually include any libraries from `node_modules`.
 
 ## Additional Notes
 

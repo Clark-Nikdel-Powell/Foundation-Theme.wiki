@@ -23,7 +23,6 @@ Some notes about specific files & functions:
 #### Files
 
 - `enqueues.php`: used to enqueue CSS or JavaScript files.
-- get_content_template_array: builds an array of templates for use with locate_template() in index.php. This way, we have fallback templates if a specific content template doesn't exist.
 - `theme-setup.php`: used for registering nav menus or sidebars as well as adding WordPress theme supports, like menus and post-thumbnails. **Note:** `add_image_size` calls are made in Client Core, not in the theme.
 - `theme_utilities`: contains functions that build namespaced functions for use throughout site files.
 
@@ -41,7 +40,7 @@ There are some functions that are included in every project through Composer. In
 - wp-nav-filters: strips the LI elements out of a WordPress nav menu, giving you a "nav > a" structure. Works automatically but can be turned off by setting `suppress_filters => false` in your nav args.
 - wp-queried-object-parser: this function takes the result of the WordPress function `get_queried_object` and parses it into a common result, e.g., "title" instead of "label," "name," or "post_title" for Post Type Objects, Taxonomy Term Objects, and Post Type Objects, respectively.
 - wp-theme-hooks: mostly outdated, because we have additional actions in `base.php` and `index.php`. Used to build a WordPress action name.
-- wp-theme-wrapper: includes the template location logic for `base.php`.
+- wp-theme-wrapper: redirects the WordPress template hierarchy for better markup sharing. Please see the [WP Theme Wrapper docs](https://github.com/Clark-Nikdel-Powell/WP-Theme-Wrapper/) for more information.
  
 ## UI
 ### Co-located code for a specific layout, partial, or organism.

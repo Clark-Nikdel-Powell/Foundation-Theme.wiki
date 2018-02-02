@@ -4,13 +4,13 @@ The `_site-settings.scss` file is the end-all be-all file for SCSS configuration
 
 Any variable from the Foundation framework should be set here. We load in the default settings first from the npm package, and then overwrite any variables we need to before using them for compilation. Some typical Foundation settings include:
 
-1. $base-font-family & $body-font-family (font stack): set both to avoid missing one.
-1. $body-font-color (color): default font color.
-1. $breakpoints (map): set the individual breakpoints as separate variables for easy reuse where necessary.
-1. $breakpoint-classes (map): the breakpoints for which we generate column classes. If I had a way to turn off all column classes, I would, it adds a lot to the file size.
-1. $grid-row-width (pixel value): corresponds to the max-width that Foundation uses for a row. 
-1. $grid-column-gutter (map): change the padding between columns over specific breakpoints.
-1. $header-styles (map): originally intended for setting header font-sizes across breakpoints in a single map. We've hijacked it to use it for the ubiquitous mixin `typographic_item` so that it's used for **any** singular typographic element (not just headers) and **any** CSS value that **changes** over breakpoints. A typical modern use case, therefore, looks like this:
+1. `$base-font-family` & `$body-font-family` (font stack): set both to avoid missing one.
+1. `$body-font-color` (color): default font color.
+1. `$breakpoints` (map): set the individual breakpoints as separate variables for easy reuse where necessary.
+1. `$breakpoint-classes` (map): the breakpoints for which we generate column classes. If I had a way to turn off all column classes, I would, it adds a lot to the file size.
+1. `$grid-row-width` (pixel value): corresponds to the max-width that Foundation uses for a row. 
+1. `$grid-column-gutter` (map): change the padding between columns over specific breakpoints.
+1. `$header-styles` (map): originally intended for setting header font-sizes across breakpoints in a single map. We've hijacked it to use it for the ubiquitous mixin `typographic_item()` so that it's used for **any** singular typographic element (not just headers) and **any** CSS value that **changes** over breakpoints. A typical modern use case, therefore, looks like this:
 
 ```scss
 $header-styles: (

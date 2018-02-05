@@ -1,3 +1,6 @@
+## Content out of date
+Needs updating before 2/9/18
+
 **TL:DR;** Use `/content/{$content_type}-archive.php`, `/content/{$content_type}-singular.php` and `/layouts/{$content_type}.php` to create content views for your site.
 
 - `{$content_type}-archive.php` contains the Archive Loop markup.
